@@ -1,0 +1,144 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #ffffff;
+  color: #222222;
+  line-height: 1.5;
+}
+
+/* Header & Mobile Navigation */
+header {
+  background-color: #1d4d72;
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+#menu {
+  font-size: 1.75rem;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+#menu::before {
+  content: "☰";
+}
+
+#menu.open::before {
+  content: "✕";
+}
+
+.navigation {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.navigation.open {
+  display: flex;
+}
+
+.navigation a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 1.1rem;
+  transition: background-color 0.2s ease;
+}
+
+.navigation a:hover,
+.navigation a.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+/* Main Content & Card Grid */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+main h2 {
+  text-align: center;
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+  color: #1d4d72;
+}
+
+.res-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* Temple Card Design */
+.temple-card {
+  background-color: #eeeeee;
+  border: 1px solid #d5d5d5;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.temple-card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+  color: #111111;
+}
+
+.temple-card p {
+  font-size: 0.95rem;
+  color: #222222;
+  margin-bottom: 0.15rem;
+}
+
+.temple-card .label {
+  color: #4a3b78;
+  font-variant: small-caps;
+  font-weight: 500;
+}
+
+.temple-card img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin-top: 1.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Footer */
+footer {
+  background-color: #1d4d72;
+  color: #ffffff;
+  text-align: center;
+  padding: 1.25rem 1rem;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
