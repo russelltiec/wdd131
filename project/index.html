@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Luxe Studios Emporium offers editorial studio photography, couture and maternity gown rentals, and event styling in Avondale, Harare and Gweru."
+  />
   <title>Luxe Studios Emporium | Photography, Couture Rentals &amp; Events</title>
   <link rel="stylesheet" href="styles/main.css" />
 </head>
-<body>
-  <!-- Header & Navigation -->
+<body data-page="home">
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#home" class="brand-logo" data-view="home">
+      <a href="index.html" class="brand-logo" data-view="home">
         <img
           src="images/logo.avif"
           alt="Brand logo image for Luxe Studios Emporium"
@@ -38,18 +41,10 @@
         <a href="rentals.html">Couture Rentals</a>
         <a href="book.html">Book</a>
       </nav>
-
-      <!-- <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
-        <a href="#home" data-view="home" class="active">Home</a>
-        <a href="#photography" data-view="photography">Photography Studio</a>
-        <a href="#couture-rentals" data-view="rentals">Couture Rentals</a>
-        <a href="#events" data-view="events">Book</a>
-      </nav> -->
     </div>
   </header>
 
   <main id="appRoot">
-    <!-- Hero Editorial Showcase -->
     <section class="hero-section" id="home" aria-label="Hero Editorial Showcase">
       <div class="container">
         <div class="hero-box">
@@ -61,45 +56,29 @@
             />
           </figure>
           <p class="hero-eyebrow">Avondale, Harare &bull; Gweru</p>
-          <h1>Hero Editorial Showcase</h1>
+          <h1>Luxe Studios Emporium</h1>
           <p class="hero-subtitle">
             Editorial studio photography, couture and maternity gown rentals, and
-            full-service event styling crafted for every milestone.
+            full-service event styling crafted for every milestone at 5 Kenny Road,
+            Pinnacle Park Mall (Avondale) and Dawn House, 7th Street (Gweru).
           </p>
           <a href="#services-grid" class="btn-explore" id="exploreBtn">Explore</a>
         </div>
       </div>
     </section>
 
-    <!-- 3-Column Core Pillars Grid -->
     <section class="pillars-section" id="services-grid" aria-label="Core Services">
       <div class="container">
-        <div class="pillars-grid" id="pillarsContainer">
-          <!-- Populated & enhanced via DOM in main.js -->
-        </div>
+        <div class="pillars-grid" id="pillarsContainer"></div>
       </div>
     </section>
 
-    <!-- Dynamic DOM View Panel -->
     <section class="dynamic-panel-section" id="dynamicViewSection" aria-live="polite">
       <div class="container">
         <div class="dynamic-panel" id="dynamicViewContainer"></div>
       </div>
     </section>
   </main>
-
-  <!-- Footer -->
-  <!-- <footer class="site-footer" id="footer">
-    <div class="container footer-inner">
-      <p class="footer-title">Footer</p>
-      <p class="footer-details">
-        Luxe Studios Emporium &bull; Avondale: 5 Kenny Road, Pinnacle Park Mall &bull;
-        Gweru: Dawn House, 7th Street &bull; Tel: 0773390272
-      </p>
-    </div>
-  </footer> 
-  
-  -->
 
   <footer class="site-footer" id="footer">
     <div class="container footer-inner">
@@ -138,7 +117,6 @@
     </div>
   </footer>
 
-  <!-- Script tag placed right before closing body so DOM elements exist when main.js executes -->
   <script src="scripts/main.js"></script>
 </body>
 </html>

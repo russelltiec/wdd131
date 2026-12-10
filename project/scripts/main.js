@@ -1,3 +1,5 @@
+const STORAGE_KEY = "luxeStudioBookings";
+
 const studioSections = {
   home: {
     title: "Luxe Studios Emporium — Overview",
@@ -119,44 +121,81 @@ const rentalPieces = [
   }
 ];
 
+function getSavedBookings() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveBookingToStorage(booking) {
+  const existing = getSavedBookings();
+  const updated = [booking, ...existing];
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+  return updated;
+}
+
+function clearSavedBookings() {
+  localStorage.removeItem(STORAGE_KEY);
+}
+
+function createCardElement(item, options = {}) {
+  const article = document.createElement("article");
+  article.className = "pillar-card";
+  if (item.id) {
+    article.id = `${item.id}`;
+  }
+
+  const frame = document.createElement("figure");
+  frame.className = "card-photo-frame";
+
+  const img = document.createElement("img");
+  img.src = `${item.imageSrc}`;
+  img.alt = `${item.imageAlt}`;
+  img.loading = "lazy";
+  frame.appendChild(img);
+
+  const heading = document.createElement("h2");
+  heading.textContent = `${item.heading || item.title}`;
+
+  const summary = document.createElement("p");
+  summary.textContent = `${item.summary}`;
+
+  article.append(frame, heading, summary);
+
+  if (options.includePreviewButton && item.view) {
+    const previewBtn = document.createElement("button");
+    previewBtn.type = "button";
+    previewBtn.className = "card-action-btn";
+    previewBtn.textContent = `${item.ctaLabel}`;
+    previewBtn.addEventListener("click", () => {
+      loadViewInDOM(item.view, true);
+    });
+    article.appendChild(previewBtn);
+  }
+
+  const actionLink = document.createElement("a");
+  actionLink.href = `${item.pageHref || item.linkHref}`;
+  actionLink.className = "card-action-btn";
+  actionLink.textContent = options.includePreviewButton
+    ? `Open ${item.heading} Page`
+    : "Select & Book";
+
+  article.appendChild(actionLink);
+  return article;
+}
+
 function renderPillarsIntoDOM(container) {
   container.innerHTML = "";
 
-  corePillars.forEach((pillar) => {
-    const article = document.createElement("article");
-    article.className = "pillar-card";
-    article.id = pillar.id;
+  const cards = corePillars.map((pillar) =>
+    createCardElement(pillar, { includePreviewButton: true })
+  );
 
-    const frame = document.createElement("figure");
-    frame.className = "card-photo-frame";
-
-    const img = document.createElement("img");
-    img.src = pillar.imageSrc;
-    img.alt = pillar.imageAlt;
-
-    frame.appendChild(img);
-
-    const h2 = document.createElement("h2");
-    h2.textContent = pillar.heading;
-
-    const p = document.createElement("p");
-    p.textContent = pillar.summary;
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "card-action-btn";
-    button.textContent = pillar.ctaLabel;
-    button.addEventListener("click", () => {
-      loadViewInDOM(pillar.view, true);
-    });
-
-    const pageLink = document.createElement("a");
-    pageLink.href = pillar.pageHref;
-    pageLink.className = "card-action-btn";
-    pageLink.textContent = `Open ${pillar.heading} Page`;
-
-    article.append(frame, h2, p, button, pageLink);
-    container.appendChild(article);
+  cards.forEach((card) => {
+    container.appendChild(card);
   });
 }
 
@@ -166,32 +205,33 @@ function renderSubpageCards(containerId, items) {
 
   container.innerHTML = "";
 
-  items.forEach((item) => {
-    const article = document.createElement("article");
-    article.className = "pillar-card";
-
-    const frame = document.createElement("figure");
-    frame.className = "card-photo-frame";
-
-    const img = document.createElement("img");
-    img.src = item.imageSrc;
-    img.alt = item.imageAlt;
-    frame.appendChild(img);
-
-    const h2 = document.createElement("h2");
-    h2.textContent = item.title;
-
-    const p = document.createElement("p");
-    p.textContent = item.summary;
-
-    const link = document.createElement("a");
-    link.href = item.linkHref;
-    link.className = "card-action-btn";
-    link.textContent = "Select & Book";
-
-    article.append(frame, h2, p, link);
-    container.appendChild(article);
+  const cards = items.map((item) => createCardElement(item));
+  cards.forEach((card) => {
+    container.appendChild(card);
   });
+}
+
+function renderSavedBookingsList(listEl, bookings) {
+  if (!listEl) return;
+
+  if (!bookings.length) {
+    listEl.innerHTML = `<li class="saved-booking-item">No saved booking requests yet. Submit the form above to save one locally.</li>`;
+    return;
+  }
+
+  const markup = bookings
+    .map((entry) => {
+      const notesPart = entry.notes ? ` &bull; Notes: ${entry.notes}` : "";
+      const datePart = entry.preferredDate ? ` &bull; Date: ${entry.preferredDate}` : "";
+      return `
+        <li class="saved-booking-item">
+          <strong>${entry.name}</strong> (${entry.phone}) &mdash; <strong>${entry.service}</strong> at ${entry.branch}${datePart}${notesPart}
+        </li>
+      `;
+    })
+    .join("");
+
+  listEl.innerHTML = markup;
 }
 
 function renderBookingForm(containerId) {
@@ -201,11 +241,33 @@ function renderBookingForm(containerId) {
   const params = new URLSearchParams(window.location.search);
   const preselectedService = params.get("service") || "Photography Studio";
   const preselectedPiece = params.get("piece") || "";
+  const serviceOptions = [
+    "Photography Studio",
+    "Maternity Photography",
+    "Editorial Photography",
+    "Couples Photography",
+    "Couture Rentals",
+    "Event Management"
+  ];
+
+  const hasMatchingService = serviceOptions.some(
+    (option) => option.toLowerCase() === preselectedService.toLowerCase()
+  );
+  const normalizedServices = hasMatchingService
+    ? serviceOptions
+    : [preselectedService, ...serviceOptions];
+
+  const serviceSelectMarkup = normalizedServices
+    .map((option) => {
+      const isSelected = option.toLowerCase() === preselectedService.toLowerCase();
+      return `<option value="${option}" ${isSelected ? "selected" : ""}>${option}</option>`;
+    })
+    .join("");
 
   container.innerHTML = `
     <h3>Booking &amp; Inquiry Form</h3>
     <p>Complete your details below or call +263 786 231 725 to confirm availability at Avondale or Gweru.</p>
-    <form id="luxeBookingForm" class="booking-form">
+    <form id="luxeBookingForm" class="booking-form" novalidate>
       <div class="form-row">
         <label for="clientName">Full Name</label>
         <input type="text" id="clientName" name="clientName" required placeholder="Your full name" />
@@ -216,41 +278,97 @@ function renderBookingForm(containerId) {
       </div>
       <div class="form-row">
         <label for="branchSelect">Preferred Branch</label>
-        <select id="branchSelect" name="branchSelect">
+        <select id="branchSelect" name="branchSelect" required>
           <option value="Avondale — 5 Kenny Road, Pinnacle Park Mall">Avondale — 5 Kenny Road, Pinnacle Park Mall</option>
           <option value="Gweru — Dawn House, 7th Street">Gweru — Dawn House, 7th Street</option>
         </select>
       </div>
       <div class="form-row">
         <label for="serviceSelect">Service</label>
-        <input type="text" id="serviceSelect" name="serviceSelect" value="${preselectedService}" />
+        <select id="serviceSelect" name="serviceSelect" required>
+          ${serviceSelectMarkup}
+        </select>
       </div>
       <div class="form-row">
+        <label for="preferredDate">Preferred Date</label>
+        <input type="date" id="preferredDate" name="preferredDate" required />
+      </div>
+      <div class="form-row form-notes">
         <label for="pieceInput">Gown / Package / Notes</label>
-        <input type="text" id="pieceInput" name="pieceInput" value="${preselectedPiece}" placeholder="Optional gown name, date, or event details" />
+        <input type="text" id="pieceInput" name="pieceInput" value="${preselectedPiece}" placeholder="Optional gown name, fitting request, or event details" />
       </div>
       <button type="submit" class="btn-explore">Submit Booking Request</button>
     </form>
     <div id="bookingConfirmation" class="dynamic-meta" aria-live="polite"></div>
+    <div class="saved-bookings">
+      <div class="saved-bookings-header">
+        <h3>Saved Booking Requests</h3>
+        <button type="button" id="clearBookingsBtn" class="btn-secondary">Clear Saved Requests</button>
+      </div>
+      <ul id="savedBookingsList" class="saved-bookings-list"></ul>
+    </div>
   `;
 
   const form = document.getElementById("luxeBookingForm");
   const confirmation = document.getElementById("bookingConfirmation");
+  const savedList = document.getElementById("savedBookingsList");
+  const clearBtn = document.getElementById("clearBookingsBtn");
+
+  renderSavedBookingsList(savedList, getSavedBookings());
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      clearSavedBookings();
+      renderSavedBookingsList(savedList, []);
+      if (confirmation) {
+        confirmation.innerHTML = `<p class="booking-status">Saved booking requests cleared from local storage.</p>`;
+      }
+    });
+  }
 
   if (form && confirmation) {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+
       const name = document.getElementById("clientName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
       const branch = document.getElementById("branchSelect").value;
       const service = document.getElementById("serviceSelect").value.trim();
+      const preferredDate = document.getElementById("preferredDate").value;
       const notes = document.getElementById("pieceInput").value.trim();
 
+      if (!name || !phone || !preferredDate) {
+        confirmation.innerHTML = `
+          <p class="booking-status">
+            <strong>Please complete all required fields:</strong> Full name, phone/WhatsApp number, and preferred date are required.
+          </p>
+        `;
+        return;
+      }
+
+      const newBooking = {
+        name,
+        phone,
+        branch,
+        service,
+        preferredDate,
+        notes
+      };
+
+      const updatedBookings = saveBookingToStorage(newBooking);
+      renderSavedBookingsList(savedList, updatedBookings);
+
+      const notesLabel = notes ? ` (${notes})` : "";
       confirmation.innerHTML = `
-        <p style="margin-top: 1rem;">
-          <strong>Booking request prepared:</strong> ${name} requested <strong>${service}</strong>
-          at <strong>${branch}</strong>${notes ? ` (${notes})` : ""}. Contact <strong>+263 786 231 725</strong> to finalize.
+        <p class="booking-status">
+          <strong>Booking request saved:</strong> ${name} (${phone}) requested <strong>${service}</strong>
+          for <strong>${preferredDate}</strong> at <strong>${branch}</strong>${notesLabel}. Contact <strong>+263 786 231 725</strong> to finalize.
         </p>
       `;
+
+      form.reset();
+      document.getElementById("serviceSelect").value = service;
+      document.getElementById("pieceInput").value = notes;
     });
   }
 }
@@ -269,7 +387,8 @@ function loadViewInDOM(viewKey, shouldScroll = false) {
   }
 
   navLinks.forEach((link) => {
-    link.classList.toggle("active", link.dataset.view === viewKey);
+    const isMatch = link.dataset.view === viewKey;
+    link.classList.toggle("active", isMatch);
   });
 
   if (shouldScroll && panel) {
@@ -293,7 +412,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (dynamicPanel) {
     const initialView = window.location.hash.replace("#", "") || "home";
-    loadViewInDOM(studioSections[initialView] ? initialView : "home", false);
+    const validView = studioSections[initialView] ? initialView : "home";
+    loadViewInDOM(validView, false);
   }
 
   if (menuToggle && primaryNav) {
@@ -317,11 +437,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
-// ```[cite: 3]
-
-// ### How It Works Across All Pages
-// * **Home (`index.html`):** Renders `#pillarsContainer` with your `.avif` and `.webp` images, lets visitors either preview details in `#dynamicViewContainer` or jump straight to `photography.html`, `rentals.html`, and `book.html`[cite: 3].
-// * **Sub-pages (`photography.html`, `rentals.html`, `book.html`):** Automatically populates whichever target container exists on that page (`#photographyContainer`, `#rentalsContainer`, or `#bookingContainer`) and pre-fills `service` and `piece` query parameters on `book.html`.
-// * **Navigation links:** If a nav link has `data-view` and `#dynamicViewContainer` exists on the page, it switches the DOM panel in place; if a nav link points to another `.html` file without `data-view`, it navigates normally to that page[cite: 3].
-
-// Would you like to test this in your browser next, or add form styling in `styles.css` for `book.html`?
