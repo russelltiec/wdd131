@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Couture Rentals | Luxe Studios Emporium</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body data-page="rentals">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img
+          src="images/logo.avif"
+          alt="Brand logo image for Luxe Studios Emporium"
+          class="brand-logo-img"
+        />
+        <span>Luxe Studios Emporium</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="photography.html">Photography Studio</a>
+        <a href="rentals.html" class="active">Couture Rentals</a>
+        <a href="book.html">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-box">
+          <figure class="hero-media">
+            <img
+              src="images/rentals-hero.webp"
+              alt="Couture rental gown studio photograph featuring flowing gowns and styling pieces"
+              class="hero-img"
+            />
+          </figure>
+          <p class="hero-eyebrow">Avondale, Harare &bull; Gweru</p>
+          <h1>Couture &amp; Maternity Rentals</h1>
+          <p class="hero-subtitle">
+            Statement robes, flying dresses, mermaid gowns, and boho lace
+            ensembles curated for studio shoots and special occasions.
+          </p>
+          <a href="book.html?service=Couture%20Rentals" class="btn-explore">Reserve a Piece</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars-section">
+      <div class="container">
+        <!-- Rental cards rendered into the DOM via main.js -->
+        <div class="pillars-grid" id="rentalsContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container footer-inner">
+      <p class="footer-title">Luxe Studios Emporium</p>
+      <p class="footer-details">
+        5 Kenny Road, Pinnacle Park Mall, Avondale, Harare &bull; Gweru: Dawn House, 7th Street &bull; Tel: +263 786 231 725
+      </p>
+      <nav class="social-links" aria-label="Social Media Links">
+        <a
+          href="https://www.facebook.com/Luxestudiosemporium"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          Facebook
+        </a>
+        <span class="social-sep" aria-hidden="true">&bull;</span>
+        <a
+          href="https://www.tiktok.com/@luxestudiosemporium"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          TikTok
+        </a>
+        <span class="social-sep" aria-hidden="true">&bull;</span>
+        <a
+          href="https://www.instagram.com/luxestudios_emporium/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          Instagram
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Script tag at bottom of body -->
+  <script src="scripts/main.js"></script>
+</body>
+</html>

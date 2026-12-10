@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxe Studios Emporium | Photography, Couture Rentals &amp; Events</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" data-view="home">
+        <img
+          src="images/logo.avif"
+          alt="Brand logo image for Luxe Studios Emporium"
+          class="brand-logo-img"
+        />
+        <span>Luxe Studios Emporium</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="photography.html">Photography Studio</a>
+        <a href="rentals.html">Couture Rentals</a>
+        <a href="book.html">Book</a>
+      </nav>
+
+      <!-- <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <a href="#home" data-view="home" class="active">Home</a>
+        <a href="#photography" data-view="photography">Photography Studio</a>
+        <a href="#couture-rentals" data-view="rentals">Couture Rentals</a>
+        <a href="#events" data-view="events">Book</a>
+      </nav> -->
+    </div>
+  </header>
+
+  <main id="appRoot">
+    <!-- Hero Editorial Showcase -->
+    <section class="hero-section" id="home" aria-label="Hero Editorial Showcase">
+      <div class="container">
+        <div class="hero-box">
+          <figure class="hero-media">
+            <img
+              src="images/photography-session.webp"
+              alt="Editorial studio showcase photograph featuring soft lighting and luxury styling at Luxe Studios Emporium"
+              class="hero-img"
+            />
+          </figure>
+          <p class="hero-eyebrow">Avondale, Harare &bull; Gweru</p>
+          <h1>Hero Editorial Showcase</h1>
+          <p class="hero-subtitle">
+            Editorial studio photography, couture and maternity gown rentals, and
+            full-service event styling crafted for every milestone.
+          </p>
+          <a href="#services-grid" class="btn-explore" id="exploreBtn">Explore</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Column Core Pillars Grid -->
+    <section class="pillars-section" id="services-grid" aria-label="Core Services">
+      <div class="container">
+        <div class="pillars-grid" id="pillarsContainer">
+          <!-- Populated & enhanced via DOM in main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic DOM View Panel -->
+    <section class="dynamic-panel-section" id="dynamicViewSection" aria-live="polite">
+      <div class="container">
+        <div class="dynamic-panel" id="dynamicViewContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <!-- <footer class="site-footer" id="footer">
+    <div class="container footer-inner">
+      <p class="footer-title">Footer</p>
+      <p class="footer-details">
+        Luxe Studios Emporium &bull; Avondale: 5 Kenny Road, Pinnacle Park Mall &bull;
+        Gweru: Dawn House, 7th Street &bull; Tel: 0773390272
+      </p>
+    </div>
+  </footer> 
+  
+  -->
+
+  <footer class="site-footer" id="footer">
+    <div class="container footer-inner">
+      <p class="footer-title">Luxe Studios Emporium</p>
+      <p class="footer-details">
+        5 Kenny Road, Pinnacle Park Mall, Avondale, Harare &bull; Gweru: Dawn House, 7th Street &bull; Tel: +263 786 231 725
+      </p>
+      <nav class="social-links" aria-label="Social Media Links">
+        <a
+          href="https://www.facebook.com/Luxestudiosemporium"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          Facebook
+        </a>
+        <span class="social-sep" aria-hidden="true">&bull;</span>
+        <a
+          href="https://www.tiktok.com/@luxestudiosemporium"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          TikTok
+        </a>
+        <span class="social-sep" aria-hidden="true">&bull;</span>
+        <a
+          href="https://www.instagram.com/luxestudios_emporium/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          Instagram
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Script tag placed right before closing body so DOM elements exist when main.js executes -->
+  <script src="scripts/main.js"></script>
+</body>
+</html>
